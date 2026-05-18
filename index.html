@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <title>Inventario Pro - Edgar Niño Valencia</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/css/alertify.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root { --verde: #2ecc71; --negro: #000000; }
+        body { background: radial-gradient(circle, #002b00 0%, #000000 100%); color: #d0f0c0; min-height: 100vh; font-family: 'Segoe UI', sans-serif; }
+        .glass { background: rgba(1, 43, 26, 0.85); backdrop-filter: blur(10px); border: 1px solid #166229; border-radius: 20px; }
+        
+        .table { color: #ffffff !important; }
+        .table thead.table-dark th { background-color: var(--negro) !important; color: var(--verde) !important; padding: 15px; border: none; }
+        .table-hover tbody tr:hover { background-color: var(--negro) !important; color: #ffffff !important; }
+        
+        .form-control { background-color: #0a3d1a; border: 1px solid #1f7c3f; color: #fff; }
+        .btn-primary { background-color: var(--verde) !important; border: none; font-weight: bold; color: #000 !important; }
+        
+        /* AJUSTE PARA ALERTIFY (TEXTO NEGRO EN FONDO BLANCO) */
+        .alertify .ajs-dialog { background-color: #ffffff !important; color: #000 !important; }
+        .alertify .ajs-header { background-color: #000 !important; color: #2ecc71 !important; font-weight: bold !important; }
+    </style>
+</head>
+<body>
+
+    <div id="loginContainer" style="position:fixed; inset:0; z-index:2000; display:flex; justify-content:center; align-items:center; backdrop-filter:blur(15px);">
+        <div class="glass p-5 text-center shadow-lg" style="width: 400px;">
+            <i class="bi bi-shield-lock-fill text-success display-3 mb-3"></i>
+            <h2 class="mb-4 text-white">SISTEMA LOGÍSTICO</h2>
+            <form id="loginForm">
+                <input id="loginUser" type="text" class="form-control mb-3" placeholder="Usuario" required>
+                <input id="loginPass" type="password" class="form-control mb-4" placeholder="Contraseña" required>
+                <button type="submit" class="btn btn-primary w-100">ENTRAR</button>
+            </form>
+        </div>
+    </div>
+
+    <main id="appContainer" class="container py-4" style="display:none;">
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="glass p-3 text-center border-info">
+                    <h5 class="text-info">VALOR INVENTARIO TOTAL</h5>
+                    <h2 class="fw-bold text-white">$ <span id="valTotalInv">0</span></h2>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="glass p-3 text-center border-success">
+                    <h5 class="text-success">FACTURADO EN TURNO</h5>
+                    <h2 class="fw-bold text-white">$ <span id="valFacturadoTurno">0</span></h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-7">
+                <div class="glass p-4">
+                    <div class="d-flex justify-content-between mb-3">
+                        <input type="text" id="inputBusca" class="form-control w-75" placeholder="Escanear o buscar...">
+                        <button id="btncrear" class="btn btn-primary">NUEVO</button>
+                    </div>
+                    <table class="table table-hover">
+                        <thead class="table-dark">
+                            <tr><th>ID</th><th>Descripción</th><th>Precio</th><th>Stock</th><th>Acción</th></tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="col-md-5">
+                <div class="glass p-4 border-success">
+                    <h4 class="text-success fw-bold mb-3">CAJA REGISTRADORA</h4>
+                    <ul id="listaCaja" class="list-group mb-3"></ul>
+                    <div class="d-flex justify-content-between mb-3">
+                        <h4 class="text-white">A PAGAR:</h4>
+                        <h3 class="text-success fw-bold">$ <span id="totalCaja">0</span></h3>
+                    </div>
+                    <button id="btnFacturar" class="btn btn-success btn-lg w-100 mb-2 py-3 fw-bold">FACTURAR</button>
+                    <button id="btnCierre" class="btn btn-outline-warning w-100">CIERRE DE TURNO</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="Modalproductos" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content glass">
+                    <form id="productoForm">
+                        <div class="modal-body text-white">
+                            <label>Nombre</label><input id="descripcion" type="text" class="form-control mb-3" required>
+                            <label>Precio</label><input id="Precio" type="number" step="0.01" class="form-control mb-3" required>
+                            <label>Stock</label><input id="Cantidad" type="number" class="form-control" required>
+                        </div>
+                        <div class="modal-footer"><button type="submit" class="btn btn-primary">Guardar Registro</button></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/alertify.min.js"></script>
+    <script src="codigo.js"></script>
+</body>
+</html>
